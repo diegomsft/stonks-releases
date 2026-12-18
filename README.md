@@ -1,19 +1,67 @@
 # stonks-releases
 
-Public desktop installers and portable coding-agent skill for **Stonks** (local Danish tax tracker).
+Public desktop installers and portable coding-agent plugin/skill for **Stonks** (local Danish tax tracker).
 
 ## Desktop installers
 
 Download the latest release for macOS (`arm64` / `x64`), Windows (`x64`), or Linux (`x64` AppImage) from [Releases](https://github.com/diegomsft/stonks-releases/releases/latest).
 
-## Coding-agent skill
+## Agent skill / plugin installation
 
-Install the `stonks` skill on any machine with the Stonks desktop app installed so a coding agent can safely query, What-If preview, import, back up, and update your local Stonks data via its bundled loopback `Stonks.Api` sidecar:
+Add this repo directly to your coding agent so it can safely query, What-If preview, import, back up, and update your local Stonks installation via its bundled loopback `Stonks.Api` sidecar.
+
+Plugins auto-update from this repo; `skills.sh` / manual installs copy editable files. Pick one per agent.
+
+<details>
+<summary><strong>Claude Code</strong></summary>
 
 ```bash
-npx skills add diegomsft/stonks-releases@stonks -g
+claude plugin marketplace add diegomsft/stonks-releases
+claude plugin install stonks@stonks-releases
 ```
 
-Or download `Stonks-<version>-agent-skill.zip` from the latest release and extract it into `~/.agents/skills/` (or `~/.claude/skills/`).
+</details>
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+```bash
+codex plugin marketplace add diegomsft/stonks-releases
+codex plugin add stonks@stonks-releases
+```
+
+</details>
+
+<details>
+<summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary>
+
+```bash
+copilot plugin marketplace add diegomsft/stonks-releases
+copilot plugin install stonks@stonks-releases
+```
+
+In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/diegomsft/stonks-releases`.
+
+</details>
+
+<details>
+<summary><strong>Gemini CLI</strong></summary>
+
+```bash
+gemini skills install https://github.com/diegomsft/stonks-releases.git --path skills/stonks
+```
+
+</details>
+
+<details>
+<summary><strong>Any other agent</strong> (Cursor, Antigravity, Windsurf, OpenCode, etc.)</summary>
+
+```bash
+npx skills add diegomsft/stonks-releases -g
+```
+
+Or download `Stonks-<version>-agent-skill.zip` from [Releases](https://github.com/diegomsft/stonks-releases/releases/latest) and extract it into `~/.agents/skills/` (or `~/.claude/skills/`).
+
+</details>
 
 See [skills/stonks/SKILL.md](skills/stonks/SKILL.md) for safety rules and usage.
