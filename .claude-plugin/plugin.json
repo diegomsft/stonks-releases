@@ -1,6 +1,6 @@
 {
   "name": "stonks",
-  "version": "0.523.1376",
+  "version": "0.559.1429",
   "description": "Safely locate, launch, query, What-If preview, import, back up, and update a local Stonks installation via Stonks.Api.",
   "author": {
     "name": "Diego Marino",
