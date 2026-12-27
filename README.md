@@ -6,6 +6,25 @@ Public desktop installers and portable coding-agent plugin/skill for **Stonks** 
 
 Download the latest release for macOS (`arm64` / `x64`), Windows (`x64`), or Linux (`x64` AppImage) from [Releases](https://github.com/diegomsft/stonks-releases/releases/latest).
 
+### macOS (no Apple Developer certificate)
+
+The macOS builds are ad-hoc signed (not notarized with an Apple Developer certificate), so macOS Gatekeeper may block first launch or say the app is "damaged."
+
+**Option 1 — Terminal (fastest, also fixes the "damaged" warning)**
+
+1. Open the `.dmg` and drag **Stonks.app** into **Applications**.
+2. Remove the quarantine attribute:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Stonks.app
+   ```
+3. Launch **Stonks** from **Applications**.
+
+**Option 2 — System Settings (macOS 15 Sequoia and later)**
+
+1. Drag **Stonks.app** into **Applications** and try opening it once (click **Done** — do not move it to Trash).
+2. Open **System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to the Stonks warning.
+3. Authenticate and confirm **Open Anyway**.
+
 ## Agent skill / plugin installation
 
 Add this repo directly to your coding agent so it can safely query, What-If preview, import, back up, and update your local Stonks installation via its bundled loopback `Stonks.Api` sidecar.
